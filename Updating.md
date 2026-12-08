@@ -3,9 +3,9 @@
 New versions of NeoPDU come as `.npu` files in the [releases](https://github.com/JameZUK/NeoPDU/releases), of two
 kinds:
 
-- a **system update**, `neopdu-<version>-<commit>-system.npu`: the Linux kernel, NeoPDU's program and its web
+- a **system update**, `neopdu-<version>-system.npu`: the Linux kernel, NeoPDU's program and its web
   interface;
-- a **program update**, `neopdu-<version>-<commit>.npu`: the program and the web interface only.
+- a **program update**, `neopdu-<version>.npu`: the program and the web interface only.
 
 Use the system update. A PDU on NeoPDU 0.1.x takes program updates only: see [Updating from 0.1.x](#updating-from-01x).
 
@@ -43,6 +43,8 @@ after an admin has read the warning and confirmed.
 
 NeoPDU 0.1.x doesn't take system updates: it refuses them as "made for a newer NeoPDU". Two steps:
 
-1. Install and keep the release's **program update** (`neopdu-<version>-<commit>.npu`). The PDU now runs the new
+1. Install and keep the release's **program update** (`neopdu-<version>.npu`). The PDU now runs the new
    program on its 0.1.x kernel.
-2. Install and keep its **system update** (`…-system.npu`).
+2. Restart the PDU: **About › Restart…** (about 40 seconds; the outlets keep their state). Until then the new
+   program still runs from memory, and the system update won't have the memory it needs to start.
+3. Install and keep its **system update** (`neopdu-<version>-system.npu`).
