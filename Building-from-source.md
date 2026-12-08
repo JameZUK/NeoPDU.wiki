@@ -31,7 +31,7 @@ changed. You can also run single steps: `./build.sh pxd web kernel`.
 
 | Step | What it does |
 |---|---|
-| `buildroot` | Downloads Buildroot 2021.11 and builds the C cross-toolchain (GCC 10.3, uClibc-ng), BusyBox and Dropbear, with the settings in `hw/buildroot/` |
+| `buildroot` | Downloads Buildroot 2021.11 and builds the C cross-toolchain (GCC 10.3, uClibc-ng), BusyBox and Dropbear, with the settings in `hw/buildroot/`. Dropbear is 2026.94, newer than Buildroot's own (`hw/buildroot/tree-patches/`) |
 | `mtd` | Builds `mkfs.jffs2` for your computer (the PDU's flash filesystem) |
 | `linux` | Downloads Linux 6.18.67 |
 | `rust` | Makes a Rust toolchain for ARMv4: a copy of a pinned nightly with `rust/patches/` applied, added to rustup as `px-armv4`. Rust has no ARMv4 target, so `rust/targets/` adds one |
