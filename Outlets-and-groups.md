@@ -11,6 +11,14 @@ last command.
 In the web interface, **Off** and **Cycle** ask you to confirm. In the API and Home Assistant nothing asks: that's
 what [roles and per-outlet permissions](Security-and-sign-in#roles) are for.
 
+## Finding an outlet in the rack
+
+**Identify** (on an outlet's card and page, and on a group) blinks the outlet's LED on the PDU for 30 seconds, so you
+can see which socket it is. It switches nothing. **Stop** ends it sooner. In the API it's the action `identify`, with
+`seconds` (0 to 600; 0 stops it); in Home Assistant, each outlet and group has an Identify button.
+
+An outlet's LED also blinks while its current is above its warning threshold, as Raritan's firmware does.
+
 ## An outlet's page
 
 Click an outlet for its live readings (power, current, voltage, power factor, energy), its history over the last

@@ -57,13 +57,29 @@ cat privkey.pem fullchain.pem | curl -X PUT --data-binary @- \
 
 SSH is for repairs and for the curious. You don't need it day to day.
 
-It's off until you set it up. In **Settings › SSH**:
+It's off until you set it up. In **Settings › SSH and console**:
 - add the public keys that may log in. There are no passwords over SSH;
 - turn it on, off, or **on for a while** (it turns itself off again, and at the next restart).
 
 Each PDU makes its own SSH host key the first time SSH starts, and keeps it.
 
 If NeoPDU itself keeps failing to start, SSH comes on by itself with your saved keys, so you can still get in.
+
+## The serial console
+
+The front **Serial** port gives a root shell to whoever has a cable there ([the cable](Recovery-and-going-back-to-stock#the-serial-cable)).
+In **Settings › SSH and console**, choose what it does when someone presses Enter:
+- **Off** (the setting until you choose one): nothing but the kernel's messages;
+- **Password**: a root shell after the console password. It's only for the console, not an account. Three wrong
+  passwords in a row wait 30 seconds;
+- **Open**: a root shell without a password. Use it on a bench, not in a shared rack.
+
+Whatever the setting, the console is the way back when NeoPDU fails to start (it keeps exiting, or the flash can't
+be read). It then asks for the console password if one is set, and opens without one if none is. A password set
+stays when you change the setting, so it guards that case too. Each shell opened and each wrong password goes into
+the event log.
+
+The setting comes with NeoPDU 0.2.0. Before it, the console always gave a root shell without a password.
 
 ## Updates are signed
 

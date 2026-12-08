@@ -38,7 +38,7 @@ changed. You can also run single steps: `./build.sh pxd web kernel`.
 | `pxd`, `web` | NeoPDU's program and its web interface |
 | `kernel` | The kernel (with the patches in `hw/kernel/patches/`) and its start-up system, then the PDU's `/uImage` |
 | `installer` | The installer for Raritan's Update Firmware page (`tools/lara_build.py installer`): the kernel image and `system/` |
-| `update` | An update file for Settings › Firmware |
+| `update` | The update files for Settings › Firmware: a system update (the kernel too) and a program update |
 
 Every download is checked against a pinned SHA-256 (Buildroot's own downloads by Buildroot's hashes). Everything that
 isn't source goes to `../px-build`, beside the repository; set `PX_BUILD` to put it elsewhere.
@@ -50,7 +50,8 @@ python3 git zlib1g-dev uuid-dev`, plus [rustup](https://rustup.rs) and [Node.js]
 - `neopdu-<version>-<commit>.uImage`: the kernel image;
 - `system/`: NeoPDU's program and web interface, as the PDU has them;
 - `neopdu-installer-<version>-<commit>.bin`: the installer, for Raritan's Update Firmware page;
-- `updates/neopdu-<version>-<commit>.npu`: an update.
+- `updates/neopdu-<version>-<commit>-system.npu`: a system update (the kernel, the program and the web interface);
+- `updates/neopdu-<version>-<commit>.npu`: a program update (the program and the web interface).
 
 An installer built with `local.env` carries your SSH key and built-in network settings; one for anyone else's PDU
 is built with `PX_LOCAL_ENV= ./build.sh kernel installer` (no keys: SSH stays off until it's set up in the web

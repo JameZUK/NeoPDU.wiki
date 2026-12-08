@@ -36,9 +36,10 @@ Settings: **115200 baud, 8 data bits, no parity, 1 stop bit, no flow control**. 
 
 ### What you'll see
 
-NeoPDU's kernel prints its start-up messages on this port at 115200 baud, then gives a **root shell, without a
-password**: anyone with a cable at the PDU has full control of it, as anyone with their hands on it does anyway.
-From the shell, `dmesg` shows what went wrong.
+NeoPDU's kernel prints its start-up messages on this port at 115200 baud. Press Enter for a root shell: what you get
+then is set in **Settings › SSH and console** ([The serial console](Security-and-sign-in#the-serial-console)). When
+NeoPDU fails to start, the console opens whatever the setting, asking for the console password if one is set. From
+the shell, `dmesg` shows what went wrong.
 
 What the serial port can't do yet is load a new system into a PDU that doesn't start. That needs the bootloader's
 console, and on a PDU as it left the factory, Raritan's bootloader prints nothing and won't take commands. A PDU

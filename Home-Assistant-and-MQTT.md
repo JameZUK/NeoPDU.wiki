@@ -9,8 +9,8 @@ One device, the PDU, with:
 
 | For | Entities |
 |---|---|
-| Each outlet | A switch (or a sensor, if switching isn't allowed), power, current, voltage, power factor and energy sensors, and a Cycle button |
-| Each group | A switch, a Cycle button, and power and current sensors |
+| Each outlet | A switch (or a sensor, if switching isn't allowed), power, current, voltage, power factor and energy sensors, and Cycle and Identify buttons |
+| Each group | A switch, Cycle and Identify buttons, and power and current sensors |
 | The inlet | The whole PDU's power, current, voltage, power factor, energy and frequency |
 | The controller | Its temperature, an alarm, and Silence and Test buttons for the beeper |
 | Each external sensor | Its reading and an alarm, or a contact |
@@ -45,7 +45,7 @@ With the default base topic and node ID (`pdu/pdu`):
 |---|---|
 | `pdu/pdu/status` | `online` or `offline` (retained) |
 | `pdu/pdu/outlet/<n>/state` | `{"state":"ON","power":15.1,"current":0.28,...}` (retained) |
-| `pdu/pdu/outlet/<n>/set` | Send `ON`, `OFF` or `CYCLE` (if switching is allowed) |
+| `pdu/pdu/outlet/<n>/set` | Send `ON`, `OFF`, `CYCLE` or `IDENTIFY` (its LED blinks for 30 s), if switching is allowed |
 | `pdu/pdu/group/<id>/state` and `/set` | The same for groups |
 | `pdu/pdu/inlet/state` | The whole PDU |
 | `pdu/pdu/controller/state` | Temperature, alarms, the beeper |

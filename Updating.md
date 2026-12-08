@@ -1,21 +1,36 @@
 ![The firmware page](images/firmware.png)
 
-New versions of NeoPDU come as an `.npu` file in the [releases](https://github.com/JameZUK/NeoPDU/releases).
+New versions of NeoPDU come as `.npu` files in the [releases](https://github.com/JameZUK/NeoPDU/releases), of two
+kinds:
+
+- a **system update**, `neopdu-<version>-<commit>-system.npu`: the Linux kernel, NeoPDU's program and its web
+  interface;
+- a **program update**, `neopdu-<version>-<commit>.npu`: the program and the web interface only.
+
+Use the system update. A PDU on NeoPDU 0.1.x takes program updates only: see [Updating from 0.1.x](#updating-from-01x).
 
 ## Updating, safely
 
 **Settings › Firmware**:
 
-1. **Upload** the `.npu` file. NeoPDU checks its signature and shows the version and who signed it.
+1. **Upload** the `.npu` file. NeoPDU checks it: its signature, every file, and a system update's kernel image as
+   the PDU's boot loader will check it. It shows the version and who signed it.
 2. **Install.** The new version starts **on trial**, from memory. Nothing is written to the flash yet. The outlets
-   aren't touched.
+   aren't touched. A program update restarts only the program (about 15 seconds). A system update restarts the PDU
+   into its new kernel without a reset (about a minute).
 3. **Try it.** You have **10 minutes**.
 4. **Keep** it, and it's written to the flash. Or **Undo**. Or do nothing: after 10 minutes, or at a restart, the
    PDU goes back to the version it had.
 
-So an update that doesn't start, or can't reach the network, puts itself right.
+So an update that doesn't start, or can't reach the network, puts itself right. If a system update's kernel
+doesn't start at all, the watchdog restarts the PDU into the version it had.
 
-**Removing a kept update** (Settings › Firmware) goes back to the version the PDU was installed with.
+**Keeping a system update** writes the program, then the kernel (under a minute). The new kernel is written
+beside the old one, and read back from the flash before it takes the old one's place. A power cut at any point
+leaves a kernel that starts: the old one, running the new program, or the new one.
+
+**Removing a kept update** (Settings › Firmware) goes back to the system's own version: the one the PDU was
+installed with, or the last system update kept.
 
 ## Signatures
 
@@ -24,7 +39,10 @@ Updates from this project's releases are signed with the project's key, and ever
 An update that isn't signed with a key the PDU trusts (someone's own build, for example) still installs, but only
 after an admin has read the warning and confirmed.
 
-## What an update covers
+## Updating from 0.1.x
 
-An `.npu` update replaces NeoPDU's program and its web interface. The Linux kernel and the rest of the system change
-rarely. When they do, the release notes say how to update them.
+NeoPDU 0.1.x doesn't take system updates: it refuses them as "made for a newer NeoPDU". Two steps:
+
+1. Install and keep the release's **program update** (`neopdu-<version>-<commit>.npu`). The PDU now runs the new
+   program on its 0.1.x kernel.
+2. Install and keep its **system update** (`…-system.npu`).
