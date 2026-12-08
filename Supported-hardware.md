@@ -6,7 +6,7 @@ NeoPDU runs on the **first-generation Raritan Dominion PX**: the PDUs that ran R
 | Model | Outlets | Status |
 |---|---|---|
 | **DPCR8A-16** | 8 switched, each metered, 16 A inlet | **Works.** NeoPDU's development unit, in daily use |
-| **DPXR20A-16** | 20 switched, 16 A inlet | **Runs.** Installed with the installer in December 2026: outlet states and metering correct, switching not exercised yet |
+| **DPXR20A-16** | 20 switched, 16 A inlet | **Works.** In daily use since December 2026, installed with the installer: outlet states, metering and switching correct |
 | Any other first-generation PX | | Not yet. NeoPDU won't switch outlets on a model it doesn't know |
 
 Why models matter: inside, the outlets are driven by small relay boards on an internal bus. Each model wires its

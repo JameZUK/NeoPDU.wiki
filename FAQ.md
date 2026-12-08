@@ -45,7 +45,7 @@ One person with two old PDUs and a lot of curiosity. NeoPDU isn't affiliated wit
 
 ### How can I help?
 
-- Owners of models other than the DPCR8A-16: [tell us about yours](Supported-hardware#have-another-model).
+- Owners of models other than the DPCR8A-16 and DPXR20A-16: [tell us about yours](Supported-hardware#have-another-model).
 - Owners of Raritan's sensors: try them and report back.
 - Bugs and ideas: [issues](https://github.com/JameZUK/NeoPDU/issues) and
   [discussions](https://github.com/JameZUK/NeoPDU/discussions).
