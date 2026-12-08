@@ -14,8 +14,31 @@ One device, the PDU, with:
 | The inlet | The whole PDU's power, current, voltage, power factor, energy and frequency |
 | The controller | Its temperature, an alarm, and Silence and Test buttons for the beeper |
 | Each external sensor | Its reading and an alarm, or a contact |
+| Statistics, for the inlet and each outlet | Average, lowest and peak power over 24 hours, energy over 24 hours and 7 days, the change on the 24 hours and 7 days before, the trend, and the projected month (with its cost, if you've set a price) |
 
 The energy sensors work in Home Assistant's **Energy** dashboard as they are.
+
+## Statistics
+
+The same figures as the dashboard's (see [Outlets and groups](Outlets-and-groups)), worked out on the PDU every 5
+minutes:
+
+| Sensor | Unit | What |
+|---|---|---|
+| Average power (24 h) | W | The last 24 hours' average |
+| Lowest power (24 h) | W | The lowest 1-minute average: the load that never switches off |
+| Peak power (24 h) | W | The highest reading |
+| Energy (24 h), Energy (7 days) | kWh | Rolling windows, not meters: use the energy sensors above for the Energy dashboard |
+| Change on the 24 h before, on the 7 days before | % | `12` is 12 % more than the window before, by average power. Empty without enough history |
+| Trend | W/d | How much the daily average rises or falls a day, over the last 30 days. Empty for the first week |
+| Projected energy (30 days) | kWh | A 30-day month at the last 7 days' rate |
+| Projected cost (30 days) | your currency | Only once a price per kWh and a currency are set (**Settings › General**) |
+
+The inlet's are enabled. Each outlet's are there too but **disabled**, so a 20-outlet PDU doesn't add 200 entities
+at once: enable the ones you want under the device's entities in Home Assistant.
+
+The PDU also keeps a year of daily totals (in the UI and the API). They aren't sent over MQTT: Home Assistant keeps
+its own long-term statistics of the energy sensors.
 
 ## Setting it up
 
@@ -51,5 +74,6 @@ With the default base topic and node ID (`pdu/pdu`):
 | `pdu/pdu/controller/state` | Temperature, alarms, the beeper |
 | `pdu/pdu/beeper/set` | `SILENCE` or `TEST` |
 | `pdu/pdu/sensor/<id>/state` | An external sensor |
+| `pdu/pdu/inlet/stats`, `pdu/pdu/outlet/<n>/stats` | Statistics: `{"avg_24h":43.9,"min_24h":13.1,"peak_24h":73.4,"energy_24h":1.054,"energy_7d":7.12,"change_24h":6.6,"change_7d":-0.7,"trend":0.12,"month_kwh":30.24,"month_cost":7.56}` (retained; `null` where there isn't the history yet) |
 
 Retained commands are ignored, so a broker replaying an old `OFF` can't switch anything.

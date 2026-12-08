@@ -60,11 +60,11 @@ curl -sN -H "Authorization: Bearer $TOKEN" $PDU/api/v1/stream
 
 | Area | Calls |
 |---|---|
-| Outlets | State and meters, switching, cycling, settings, history |
+| Outlets | State and meters, switching, cycling, settings, history, statistics |
 | Groups | List, switch, cycle, replace |
-| The PDU | System state, inlet meters and history, events, the beeper |
+| The PDU | System state, inlet meters and history, statistics, a year of daily energy, events, the beeper |
 | Sensors | Readings, settings, forget |
-| Settings | General, network, Home Assistant, syslog, email, SSH, certificate |
+| Settings | General (with the timezone and the energy price), network, Home Assistant, syslog, email, SSH, certificate |
 | Administration | Users, tokens, backup and restore, stock import, firmware updates, restart |
 | Sign-in | Passwords, authenticator codes, passkeys |
 

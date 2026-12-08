@@ -1,5 +1,18 @@
 ![The outlets page](images/outlets.png)
 
+## The dashboard's outlets
+
+The dashboard shows the outlets as **Tiles** or as a **List** (the switch above them; your browser remembers it).
+- **Tiles**: an outlet's name and switch, its power and current, and its last 24 hours as a sparkline.
+- **List**: one row per outlet with aligned columns. On a wide screen it adds the power factor, the average over the
+  chart's range and the outlet's share of the PDU's energy. With more than ten outlets the rows split into two
+  columns side by side (1-10 and 11-20 on a 20-outlet PDU, its two relay boards).
+
+![The outlets as a list](images/outlets-list.png)
+
+Every sparkline has the same scale, so a busy outlet looks busier than a quiet one. **⋯** beside an outlet has
+**Identify**, **Cycle** and its page.
+
 ## Switching
 
 Every outlet has **On**, **Off** and **Cycle**. Cycle switches the outlet off, waits (10 seconds unless you change
@@ -13,7 +26,7 @@ what [roles and per-outlet permissions](Security-and-sign-in#roles) are for.
 
 ## Finding an outlet in the rack
 
-**Identify** (on an outlet's card and page, and on a group) blinks the outlet's LED on the PDU for 30 seconds, so you
+**Identify** (under an outlet's **⋯**, on its page, and on a group) blinks the outlet's LED on the PDU for 30 seconds, so you
 can see which socket it is. It switches nothing. **Stop** ends it sooner. In the API it's the action `identify`, with
 `seconds` (0 to 600; 0 stops it); in Home Assistant, each outlet and group has an Identify button.
 
@@ -71,8 +84,36 @@ NeoPDU keeps each outlet's power and current:
 - every minute for the last 24 hours;
 - every 15 minutes for the last 30 days.
 
-The dashboard shows the whole PDU's. The 30 days survive a restart, to 0.1 W and 1 mA. The last 24 hours don't,
-because writing them to flash every minute would wear it out.
+The 30 days survive a restart, to 0.1 W and 1 mA. The last 24 hours don't, because writing them to flash every
+minute would wear it out.
+
+The dashboard's chart shows the whole PDU over the last hour, 24 hours, 7 days or 30 days. **Outlets** stacks each
+outlet's power under the total, so you see which outlet draws what. The legend under the chart hides or shows one.
+Each outlet keeps its colour. On a PDU with more than eight outlets in use, the seven busiest of the last week have
+their own colours and the rest are added up as "Other". The gap between the stack and the total is what the PDU
+measures at its inlet but no outlet does: its own use, mostly.
+
+## Statistics
+
+![The last 30 days: energy per day, the trend, comparisons and the projected month](images/statistics.png)
+
+Under the chart, for its range: the **average**, the **minimum** (the lowest average, the load that never switches
+off), the **peak** and the **energy**, with its **cost** when you've set a price (**Settings › General › Time and
+energy price**). Then the **last 30 days**:
+- the energy of each day, the PDU's days in its timezone (Settings › General); today, still going, and days with
+  gaps in the data are lighter;
+- the **trend**: the straight line through the complete days, as how many watts it rose or fell over the 30 days
+  (steady when that's under 2 % of the average);
+- the change on the **24 hours** and the **7 days** before, compared by average power, so a gap in the data doesn't
+  skew them;
+- the **projected month**: a 30-day month at the last 7 days' rate, in kWh and in money;
+- the **last 365 days**: the energy and its cost.
+
+**12 months** shows the same per month. The PDU keeps every day's total for a year: one small write to its flash a
+day, kept across restarts, left out of backups (it's a measurement, like the history).
+
+An outlet's page has the same for that outlet. The [API](The-REST-API) has them as `GET /stats` and
+`GET /outlets/{n}/stats`, and [Home Assistant](Home-Assistant-and-MQTT) gets them as sensors.
 
 ## The event log
 
