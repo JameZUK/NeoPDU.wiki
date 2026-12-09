@@ -22,6 +22,11 @@ systems (Home Assistant, Prometheus via an exporter, Zabbix, Telegraf) read one 
 
 Yes. The topics are plain JSON, so Node-RED, Telegraf, openHAB or a short script can use them.
 
+### Will it wear out the flash?
+
+No. NeoPDU writes about 60-75 KB a day, mostly the energy counters and history every 15 minutes. At that rate even
+the worst case is centuries. See [How long the flash lasts](How-it-works#how-long-the-flash-lasts).
+
 ### How accurate are the readings?
 
 They come from the relay boards, as with Raritan's firmware: the same numbers, read once a second.

@@ -84,8 +84,8 @@ NeoPDU keeps each outlet's power and current:
 - every minute for the last 24 hours;
 - every 15 minutes for the last 30 days.
 
-The 30 days survive a restart, to 0.1 W and 1 mA. The last 24 hours don't, because writing them to flash every
-minute would wear it out.
+The 30 days survive a restart, to 0.1 W and 1 mA. The last 24 hours don't: writing them to the flash every minute
+would mean 15 times as many history writes, for little gain.
 
 The dashboard's chart shows the whole PDU over the last hour, 24 hours, 7 days or 30 days. **Outlets** stacks each
 outlet's power under the total, so you see which outlet draws what. The legend under the chart hides or shows one.

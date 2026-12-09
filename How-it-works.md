@@ -52,10 +52,26 @@ All 8 MB of NOR flash:
 | U-Boot | 256 KB | Raritan's bootloader and its settings |
 | The filesystem | 7.75 MB | The kernel, NeoPDU, your settings and history, and Raritan's old settings |
 
-NeoPDU writes as little as it can: settings when they change, and history every 15 minutes, a few hundred bytes at
-a time. That's about 0.1 MB a day, so the flash lasts. History lives in a ring of fixed size, one slot for every
-15 minutes of the last 30 days, each written over in its turn: it takes about 0.6 MB of flash even with 20 outlets,
-and never more.
+NeoPDU writes as little as it can: settings and outlet states when they change, and every 15 minutes the energy
+counters and the history, a few hundred bytes at a time. Logs and temporary files stay in memory. History lives in a
+ring of fixed size, one slot for every 15 minutes of the last 30 days, each written over in its turn: it takes about
+0.6 MB of flash even with 20 outlets, and never more.
+
+### How long the flash lasts
+
+Measured over 18 hours on two PDUs, NeoPDU writes about **57 KB a day with 8 outlets and 73 KB with 20**. The
+filesystem (JFFS2) writes into free space and later reclaims old space a 128 KB block at a time, by erasing it. At
+these rates that's less than one erase a day for the whole flash.
+
+The chip, an Intel 28F640J3, is rated for at least 100,000 erases per block:
+- If every erase hit the same block (JFFS2 never does that) the flash would last about **400 years**.
+- JFFS2 spreads the erases over the blocks, which puts it nearer **10,000 years**.
+
+Updates are written only when you keep them: the trial runs from memory. A kept update writes 3-5 MB and frees the
+version before, which costs each block about one erase. That's around 100,000 updates.
+
+So the flash won't wear out first. The power supply and the relays age long before it. Raritan's bootloader sits in
+a block NeoPDU never erases, as it did under Raritan's firmware.
 
 ## Why Rust, on a 2008 processor
 
